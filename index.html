@@ -513,8 +513,47 @@ footer nav{display:flex;margin:0;gap:22px}
   .s5 .pills,.s5 .legend{opacity:1;transform:none}
   .s6 .row{opacity:0}.s6 .caught{opacity:1}
 }
+/* calls */
+.calls-top{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;margin-bottom:clamp(40px,6vw,72px)}
+.calls-top .sec-head{margin-bottom:0}
+@media (max-width:860px){.calls-top{grid-template-columns:1fr}}
+.calls-stage{display:grid;justify-items:center;gap:30px}
+.calls-stage .watch{width:min(320px,78vw)}
+.calls .cell{min-height:0}
+.cl,.pl{--d:0s;opacity:0;animation:cl 12s var(--d) infinite both}
+.cl-2,.pl-2{--d:4s}.cl-3,.pl-3{--d:8s}
+@keyframes cl{0%{opacity:0}1%,31%{opacity:1}33%,100%{opacity:0}}
+.cl{position:absolute;inset:0}
+.cl .av{position:absolute;left:50%;top:15%;translate:-50%;width:22%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 9cqi/1 var(--sans)}
+.cl .av svg{width:60%;fill:#c9d2de}
+.cl .who{position:absolute;inset:43% 10% auto;font:600 8.5cqi/1.1 var(--sans);letter-spacing:-.02em}
+.cl .sub{position:absolute;inset:55% 10% auto;font:400 5.2cqi/1.2 var(--sans);color:var(--w-muted)}
+.cl .rg{animation:cl-ring 12s var(--d) infinite both}
+.cl .talk{color:#5fd07a;animation:cl-talk 12s var(--d) infinite both}
+@keyframes cl-ring{0%,18%{opacity:1}20%,100%{opacity:0}}
+@keyframes cl-talk{0%,18%{opacity:0}20%,100%{opacity:1}}
+.cl .b{position:absolute;top:69%;width:19%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.cl .b svg{width:50%;fill:#fff}
+.cl .no{left:22%;background:var(--w-red);animation:cl-no 12s var(--d) infinite both}
+.cl .no svg{rotate:135deg}
+.cl .yes{left:59%;background:var(--w-green);animation:cl-yes 12s var(--d) infinite both}
+@keyframes cl-no{0%,18%{left:22%}21%,100%{left:40.5%}}
+@keyframes cl-yes{0%,6%,12%{box-shadow:0 0 0 0 rgb(46 160 67/.7);opacity:1}5%,11%,17%{box-shadow:0 0 0 6cqi rgb(46 160 67/0)}18%{opacity:1}20%,100%{opacity:0}}
+.cl .tp{position:absolute;left:68.5%;top:78.5%;width:14cqi;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:rgb(255 255 255/.35);box-shadow:0 0 0 2px rgb(255 255 255/.7);opacity:0;animation:cl-tap 12s var(--d) infinite both}
+@keyframes cl-tap{0%,13%{opacity:0;transform:scale(1.4)}16%{opacity:1;transform:none}18%{transform:scale(.8)}20%,100%{opacity:0}}
+.cl-pill{position:relative;height:46px;width:min(340px,92%)}
+.pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--muted)}
+.pl b{color:var(--text);font-weight:600}
+.pl i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.pl i svg{width:60%}
+.i-tg{background:linear-gradient(#37aee2,#1e96c8)}.i-vb{background:#7360f2}.i-ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.i-vb svg{fill:#fff}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .calls-stage *{animation:none!important}
+  .cl-1,.pl-1{opacity:1}
+  .cl .talk{opacity:0}
   .hero::before,.final::before,.hero h1 .grad,.marquee div{animation:none}
   .demo *{animation-play-state:paused!important}
   .hero-stage *{animation-play-state:paused!important;animation-delay:-5.6s!important}
@@ -530,6 +569,8 @@ footer nav{display:flex;margin:0;gap:22px}
 <symbol id="g-archive" viewBox="0 -960 960 960"><path d="M185.09-105.87q-33.26 0-56.24-22.98-22.98-22.98-22.98-56.24v-508.65q0-13.27 4.41-25.84 4.42-12.57 12.68-23.16l63.87-82.87q10.68-13.84 26.52-21.47 15.84-7.62 33.35-7.62h466.17q16.92 0 32.77 7.62 15.84 7.63 26.53 21.47l65.44 82.87q7.69 10.59 12.39 23.16t4.7 25.84v508.65q0 33.26-23.15 56.24-23.15 22.98-56.64 22.98H185.09Zm26.61-623.61h535.6l-36.41-46H247.7l-36 46Zm268.02 151.31q-14.98 0-25.18 10.39-10.19 10.4-10.19 25.26v145l-54.7-54.7q-9.67-9.69-23.38-9.41-13.7.28-23.97 10.68-9.69 9.84-9.41 23.67.28 13.83 9.98 23.54l108.78 109.35q11.83 11.82 28.07 11.82 16.24 0 28.06-11.82L617.7-404.3q9.69-9.67 9.69-23.66 0-14-10.12-24.26-9.27-9.69-23.25-9.69t-23.67 9.69l-54.7 54.7v-145q0-14.86-10.48-25.26-10.48-10.39-25.45-10.39Z"/></symbol>
 <symbol id="g-delete" viewBox="0 -960 960 960"><path d="M256.48-105.87q-33.49 0-56.64-22.98t-23.15-56.24v-560.39h-11q-16.7 0-28.15-11.5t-11.45-28.28q0-16.78 11.45-28.11 11.45-11.33 28.15-11.33h172.7q0-16.95 11.45-28.56T378-864.87h203.43q16.71 0 28.16 11.77t11.45 28.4h173.27q16.7 0 28.15 11.51 11.45 11.5 11.45 28.28t-11.45 28.11q-11.45 11.32-28.15 11.32h-11v560.39q0 33.26-23.15 56.24-23.15 22.98-56.64 22.98H256.48Zm138.15-160.7q14.8 0 24.72-10.11 9.91-10.12 9.91-24.41v-329.95q0-14.29-10.17-24.41-10.16-10.12-24.53-10.12-15.08 0-25 10.12-9.91 10.12-9.91 24.41v329.95q0 14.29 10.09 24.41 10.09 10.11 24.89 10.11Zm171.48 0q14.41 0 24.61-10.11 10.19-10.12 10.19-24.41v-329.95q0-14.29-10.31-24.41-10.31-10.12-24.89-10.12t-24.78 10.12q-10.19 10.12-10.19 24.41v329.95q0 14.29 10.48 24.41 10.48 10.11 24.89 10.11Z"/></symbol>
 <symbol id="g-done_all" viewBox="0 -960 960 960"><path d="M84.78-424.65q-11.82-11.83-11.61-28.28.22-16.46 12.05-28.29 11.82-11.82 28.28-11.82t28.28 11.82L294-328l14.67 14.67 14.68 14.68q11.26 11.26 11.54 27.22.28 15.95-10.98 27.21l-1 1q-12.39 12.4-28.63 12.11-16.24-.28-28.06-12.11L84.78-424.65ZM464-342.13l355.65-355.09q11.26-11.82 27.72-12.11 16.46-.28 28.85 11.55 11.82 11.82 11.82 28.56t-11.82 28.57L492.35-256.78q-11.83 11.82-28.35 11.82-16.52 0-28.35-11.82l-182-182q-11.82-11.83-11.32-28.29.5-16.45 12.89-28.84 11.82-11.26 28.28-11.26t27.72 11.26L464-342.13Zm229.78-300.22-202 202q-11.82 11.83-27.78 11.33t-27.78-12.33q-11.83-11.26-11.83-27.72 0-16.45 11.83-28.28l201-201q11.82-11.82 28.28-11.82t28.28 11.82q11.26 11.83 11.26 28.28 0 16.46-11.26 27.72Z"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
 <symbol id="plane" viewBox="0 0 24 24"><path fill="#fff" d="M2.6 11.2 20.4 4c.8-.3 1.6.4 1.4 1.3l-3 14.2c-.2.9-1.2 1.2-1.9.7l-4.6-3.4-2.3 2.2c-.3.3-.8.1-.8-.3l.2-3.4 8-7.3c.3-.3-.1-.6-.4-.4L7 13.8l-4.2-1.3c-.8-.3-.8-1.1-.2-1.3Z"/></symbol>
 <symbol id="gmail" viewBox="0 0 24 24"><path fill="#4285f4" d="M3 19V8l3 2.2V19H4a1 1 0 0 1-1-1Z"/><path fill="#34a853" d="M18 19v-8.8L21 8v10a1 1 0 0 1-1 1h-2Z"/><path fill="#ea4335" d="M6 10.2 12 14.6l6-4.4V6.6L12 11 6 6.6Z"/><path fill="#fbbc04" d="M18 6.6 19.4 5.5A1 1 0 0 1 21 6.3V8l-3 2.2Z"/><path fill="#c5221f" d="M3 8V6.3a1 1 0 0 1 1.6-.8L6 6.6v3.6Z"/></symbol>
 <symbol id="pills-chat" viewBox="0 0 480 480"><g fill="none" stroke-linecap="round" stroke-width="64"><path stroke="#1a8cff" d="M66.95 147.98A196 196 0 0 1 147.98 66.95"/><path stroke="#3a3f48" d="M332.02 66.95A196 196 0 0 1 413.05 147.98"/><path stroke="#d93f4c" d="M413.05 332.02A196 196 0 0 1 332.02 413.05"/><path stroke="#80858f" d="M147.98 413.05A196 196 0 0 1 66.95 332.02"/></g><g fill="#fff"><use href="#g-chat_bubble" x="84" y="84" width="34" height="34"/><use href="#g-notifications_off" x="361" y="84" width="34" height="34"/><use href="#g-close" x="358" y="358" width="42" height="42"/><text x="101" y="390" font-size="28" font-weight="700" text-anchor="middle" font-family="system-ui,sans-serif">zZ</text></g></symbol>
@@ -541,7 +582,7 @@ footer nav{display:flex;margin:0;gap:22px}
   <div class="wrap">
     <a class="logo" href="/" aria-label="ZNM home"><img src="assets/icon-96.webp" width="34" height="34" alt="">ZNM</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a><a href="#notify">Notify+</a><a href="#privacy">Privacy</a><a href="#tradeoffs">Trade-offs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#how">How it works</a><a href="#calls">Calls</a><a href="#notify">Notify+</a><a href="#privacy">Privacy</a><a href="#tradeoffs">Trade-offs</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-main" href="https://play.google.com/store/apps/details?id=team.ab.znm" target="_blank" rel="noopener">Get it on Google Play</a>
   </div>
@@ -553,7 +594,7 @@ footer nav{display:flex;margin:0;gap:22px}
     <div>
       <span class="kicker in">For Amazfit watches · Android</span>
       <h1>Clear it <em class="grad">once.</em></h1>
-      <p class="lead in" style="--i:2">Your Amazfit can only delete a notification, so the chat stays unread on your phone. ZNM turns that delete into <b>“mark as read”</b>. Then it goes further: one entry per chat, clean text, link previews and real buttons on your wrist.</p>
+      <p class="lead in" style="--i:2">Your Amazfit can only delete a notification, so the chat stays unread on your phone. ZNM turns that delete into <b>“mark as read”</b>. Then it goes further: one entry per chat, clean text, link previews, real buttons, and Telegram, Viber and Instagram calls on your wrist.</p>
       <div class="ctas in" style="--i:3">
         <a class="play" href="https://play.google.com/store/apps/details?id=team.ab.znm" target="_blank" rel="noopener" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#1ad8ff"/><stop offset=".5" stop-color="#4d6bff"/><stop offset="1" stop-color="#ff3b8b"/></linearGradient></defs><path fill="url(#pg)" d="M4 2.8v18.4c0 .6.6 1 1.2.7L21 13c.5-.3.5-1.1 0-1.4L5.2 2.1C4.6 1.8 4 2.2 4 2.8Z"/></svg><span>Get it on<b>Google Play</b></span></a>
         <a class="btn btn-ghost" href="#how">See how it works ↓</a>
@@ -664,6 +705,32 @@ footer nav{display:flex;margin:0;gap:22px}
         <article class="step"><span class="num">05</span><span class="tag pro">Pro</span><h3>Archive, delete, mute. From your wrist.</h3><p>The app’s own buttons become watch actions. Reply <code>a</code> or 🗄 to archive, <code>d</code> or 🗑 to delete. With the Notify+ watch app they sit right on the screen.</p></article>
         <article class="step"><span class="num">06</span><span class="tag">Free</span><h3>Clear it anywhere. Gone everywhere.</h3><p>Read, archive or delete a message on your phone and ZNM takes it off your watch too. Watch and phone always match.</p></article>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec calls" id="calls" style="padding-top:0">
+  <div class="wrap">
+    <div class="calls-top">
+      <div class="sec-head rise"><span class="kicker">New · Free</span><h2 class="h2">Messenger calls.<br><span class="grad">On your wrist.</span></h2>
+        <p class="lead">Telegram, Viber and Instagram calls now ring in your watch’s own phone app, just like a regular call. Answer, talk and hang up on the watch. WhatsApp already does this by itself; ZNM brings the rest.</p></div>
+      <div class="calls-stage rise" aria-hidden="true">
+        <div class="watch"><div class="face">
+          <div class="cl cl-1"><i class="av" style="background:linear-gradient(135deg,#ff7a59,#c23bff)">D</i><p class="who">Den</p><p class="sub rg">Incoming call</p><p class="sub talk">0:03</p><span class="b no"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><span class="b yes"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><i class="tp"></i></div>
+          <div class="cl cl-2"><i class="av" style="background:linear-gradient(135deg,#ff3b8b,#ffb86b)">A</i><p class="who">Anna</p><p class="sub rg">Incoming call</p><p class="sub talk">0:03</p><span class="b no"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><span class="b yes"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><i class="tp"></i></div>
+          <div class="cl cl-3"><i class="av" style="background:#2b3446"><svg viewBox="0 0 24 24"><use href="#person"/></svg></i><p class="who">Unknown</p><p class="sub rg">Incoming call</p><p class="sub talk">0:03</p><span class="b no"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><span class="b yes"><svg viewBox="0 0 24 24"><use href="#call"/></svg></span><i class="tp"></i></div>
+        </div></div>
+        <div class="cl-pill">
+          <span class="pl pl-1"><i class="i-tg"><svg viewBox="0 0 24 24"><use href="#plane"/></svg></i><b>Telegram</b> call, on your watch</span>
+          <span class="pl pl-2"><i class="i-vb"><svg viewBox="0 0 24 24"><use href="#call"/></svg></i><b>Viber</b> call, on your watch</span>
+          <span class="pl pl-3"><i class="i-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><b>Instagram</b> call, on your watch</span>
+        </div>
+      </div>
+    </div>
+    <div class="bento">
+      <div class="cell rise"><div><h3>Answer on your wrist.</h3><p>The call rings on the watch, and you answer, decline or hang up there. You talk through the watch’s speaker and mic, with the phone left in your pocket.</p></div></div>
+      <div class="cell rise"><div><h3>Names you know.</h3><p>People in your watch’s contacts show by name, the same as on a regular call; everyone else shows their number. Instagram shares no number, so its calls show as Unknown.</p></div></div>
+      <div class="cell rise"><div><h3>Your phone still works.</h3><p>Pick up on the phone instead and the sound stays there. For Amazfit watches with Bluetooth calling, like the Balance and Active 2.</p></div></div>
     </div>
   </div>
 </section>
@@ -848,7 +915,7 @@ footer nav{display:flex;margin:0;gap:22px}
     <div class="plans">
       <div class="plan rise">
         <h3>Free</h3><div class="price">$0<small>forever</small></div>
-        <ul><li>Delete on the watch marks it read on the phone</li><li>Deliver: one entry per chat, newest on top</li><li>Clean text: no □ squares, styled letters and new emoji fixed</li><li>Clear it on the phone, gone from the watch</li><li>Phone notifications work exactly as before</li><li>Built-in test</li></ul>
+        <ul><li>Delete on the watch marks it read on the phone</li><li>Deliver: one entry per chat, newest on top</li><li>Clean text: no □ squares, styled letters and new emoji fixed</li><li>Clear it on the phone, gone from the watch</li><li>Telegram, Viber and Instagram calls on the watch</li><li>Phone notifications work exactly as before</li><li>Built-in test</li></ul>
       </div>
       <div class="plan pro rise">
         <h3>Pro</h3><div class="price">$9.99<small>one payment</small></div>
@@ -866,6 +933,8 @@ footer nav{display:flex;margin:0;gap:22px}
       <details name="faq" open><summary>Why does ZNM need notification access?</summary><p>It’s the only way Android lets an app notice when your watch clears a message. ZNM watches for that one moment and marks the chat read. For apps you don’t switch to Deliver, it doesn’t read message text at all.</p></details>
       <details name="faq"><summary>Will my phone behave differently?</summary><p>No. If you swipe a notification away on the phone, ZNM leaves it alone on purpose. Only a delete on the watch marks it read.</p></details>
       <details name="faq"><summary>Which apps work?</summary><p>Any app that offers a “Mark as read” action, like Telegram, WhatsApp, Signal and Messages. Apps without one can’t be marked read from a delete.</p></details>
+      <details name="faq"><summary>Which watches can take Telegram, Viber and Instagram calls?</summary><p>Amazfit watches with Bluetooth calling, a speaker and a mic, like the Balance and Active 2. The call rings in the watch’s own phone app, the same way WhatsApp calls already do. Instagram Lite isn’t supported: its calls can only be answered on the phone.</p></details>
+      <details name="faq"><summary>Why does a call show a number or “Unknown”?</summary><p>The watch puts a name to a call only for people in its own contacts, the list you set in Zepp under your watch’s Contacts. Add someone there and their calls show by name. Instagram shares no phone number, so its calls show as Unknown.</p></details>
       <details name="faq"><summary>Why does my watch show the ZNM icon?</summary><p>With Deliver on, ZNM posts the messages to your watch, and Zepp shows the icon of the app that posted them. Android doesn’t let one app post as another, so the app’s name or emoji stays in the title instead. Notify+ shows the real app icon.</p></details>
       <details name="faq"><summary>What happens when the trial ends?</summary><p>Messages keep arriving. Delete-to-read, one entry per chat and clean text stay free forever. Notify+, link previews, app emoji and watch commands need Pro, a single $9.99 payment.</p></details>
       <details name="faq"><summary>Why is Zepp’s notification list empty?</summary><p>Apps you move to Notify+ arrive in the Notify+ inbox instead of Zepp’s list, so there’s one place to read and clear them. If Notify+ isn’t connected, ZNM sends them through Zepp as usual.</p></details>
